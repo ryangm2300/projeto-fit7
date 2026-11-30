@@ -278,3 +278,14 @@ body.pagina-pedido {
         padding: 24px;
     }
 }
+
+/* ========================================
+   ÍCONE
+======================================== */
+
+.logo-fit7 {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    vertical-align: middle;
+}
