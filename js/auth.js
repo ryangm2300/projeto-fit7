@@ -1,47 +1,40 @@
-
 import { supabase } from "./supabase.js";
 
 // Remove caracteres especiais do CPF.
 export function limparCPF(cpf) {
-  return cpf.replace(/\D/g, "");
+  return String(cpf).replace(/\D/g, "");
 }
 
-// Valida os digitos verificadores do CPF.
+// Validação exclusivamente de formato.
+// Não verifica existência, titularidade ou autenticidade do CPF.
 export function cpfValido(cpf) {
-  cpf = limparCPF(cpf);
-
-  if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) {
-    return false;
-  }
-
-  for (let t = 9; t < 11; t++) {
-    let soma = 0;
-
-    for (let i = 0; i < t; i++) {
-      soma += Number(cpf[i]) * (t + 1 - i);
-    }
-
-    let digito = (soma * 10) % 11;
-    if (digito === 10) digito = 0;
-
-    if (digito !== Number(cpf[t])) return false;
-  }
-
-  return true;
+  return /^\d{11}$/.test(limparCPF(cpf));
 }
 
-// Identificador interno utilizado pelo Supabase Auth.
-// O email verdadeiro fica no cadastro do perfil.
+// Gera um identificador fictício para o Supabase Auth.
+// O domínio .example é reservado para exemplos.
 export function emailInterno(cpf) {
-  return `${limparCPF(cpf)}@login.fit7.com.br`;
+  return `${limparCPF(cpf)}@login.fit7.example`;
 }
 
-// Cadastro.
+// Cadastro de usuário fictício.
 export async function cadastrarUsuario(dados) {
   const cpf = limparCPF(dados.cpf);
 
+  if (!dados.nome?.trim()) {
+    throw new Error("Informe um nome fictício.");
+  }
+
   if (!cpfValido(cpf)) {
-    throw new Error("CPF inválido.");
+    throw new Error("O CPF deve conter 11 números.");
+  }
+
+  if (!dados.email?.trim()) {
+    throw new Error("Informe um e-mail fictício.");
+  }
+
+  if (!dados.telefone?.trim()) {
+    throw new Error("Informe um telefone fictício.");
   }
 
   if (dados.senha.length < 8) {
@@ -53,10 +46,10 @@ export async function cadastrarUsuario(dados) {
     password: dados.senha,
     options: {
       data: {
-        nome: dados.nome,
+        nome: dados.nome.trim(),
         cpf,
-        email_contato: dados.email,
-        telefone: dados.telefone
+        email_contato: dados.email.trim(),
+        telefone: dados.telefone.trim()
       }
     }
   });
@@ -65,7 +58,7 @@ export async function cadastrarUsuario(dados) {
 
   if (!data.session) {
     throw new Error(
-      "Cadastro recebido, mas a sessão não foi criada. " +
+      "Cadastro realizado, mas nenhuma sessão foi criada. " +
       "Verifique se a confirmação de e-mail está desativada no Supabase."
     );
   }
@@ -73,12 +66,12 @@ export async function cadastrarUsuario(dados) {
   return data;
 }
 
-// Login com CPF e senha.
+// Login com CPF fictício e senha.
 export async function entrarUsuario(cpf, senha) {
   cpf = limparCPF(cpf);
 
   if (!cpfValido(cpf)) {
-    throw new Error("Informe um CPF válido.");
+    throw new Error("Informe um CPF com 11 números.");
   }
 
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -93,14 +86,29 @@ export async function entrarUsuario(cpf, senha) {
   return data;
 }
 
-// Verifica se existe uma sessão.
+// Verifica se existe uma sessão no Supabase.
 export async function verificarLogin() {
-  const { data } = await supabase.auth.getSession();
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) throw error;
+
   return data.session;
 }
 
-// Encerrar sessão.
+// Obtém o usuário autenticado.
+export async function obterUsuario() {
+  const { data, error } = await supabase.auth.getUser();
+
+  if (error) throw error;
+
+  return data.user;
+}
+
+// Encerra a sessão.
 export async function sair() {
-  await supabase.auth.signOut();
+  const { error } = await supabase.auth.signOut();
+
+  if (error) throw error;
+
   window.location.href = "login.html";
 }
