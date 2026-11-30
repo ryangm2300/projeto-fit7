@@ -3,6 +3,8 @@ O Fit7 é um projeto acadêmico de e-commerce desenvolvido para demonstrar a apr
 
 O sistema foi pensado para pessoas com rotina corrida que desejam encontrar opções práticas de refeições. Esta versão possui funcionalidades demonstrativas e não deve ser utilizada para inserir dados pessoais ou realizar compras reais.
 
+Link do site: https://ryangm2300.github.io/projeto-fit7/index.html
+
 ## 1. Tecnologias utilizadas
 HTML5 - estrutura das páginas.
 
