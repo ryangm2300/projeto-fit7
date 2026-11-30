@@ -3,51 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minha Sacola - Fit7</title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Minha Sacola e Pedidos - Fit7</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="css/style.css">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 </head>
+
 <body class="pagina-pedido">
 
 <nav class="navbar navbar-dark bg-success">
   <div class="container">
+
     <a href="index.html" class="navbar-brand marca text-white">
       FIT7
     </a>
-    
-  <div class="d-flex gap-2">
+
+    <div class="d-flex gap-2">
       <a href="index.html" class="btn btn-light btn-sm">
         Voltar à loja
       </a>
 
       <button id="btnSair" class="btn btn-warning btn-sm">
-          Sair
+        Sair
       </button>
-  </div>
+    </div>
 
   </div>
 </nav>
 
 <main class="container py-5">
-  <h2 class="text-success fw-bold mb-4">
+
+  <h2 class="text-success fw-bold mb-2">
     Minha Sacola
   </h2>
 
   <div id="usuario" class="mb-3 text-muted"></div>
 
-  <div class="row">
-    <div class="col-lg-8">
-      <div id="listaProdutos"></div>
-    </div>
+  <div
+    id="mensagem"
+    class="alert mt-3"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
 
-    <div class="col-lg-4">
+  <div class="row g-4">
+
+    <section class="col-lg-7" aria-label="Itens da sacola">
+      <div id="listaProdutos"></div>
+    </section>
+
+    <aside class="col-lg-5">
+
       <div class="bg-white rounded p-4 shadow-sm">
-        <h5 class="fw-bold">Resumo do pedido</h5>
+
+        <h5 class="fw-bold">
+          Resumo do pedido
+        </h5>
 
         <div class="d-flex justify-content-between mt-3">
           <span>Subtotal</span>
@@ -63,230 +88,123 @@
           </strong>
         </div>
 
-        <button id="finalizar"
-          class="btn btn-success w-100 mt-4">
+        <hr>
+
+        <h5 class="fw-bold">
+          Dados para entrega
+        </h5>
+
+        <div class="mb-3">
+          <label for="nomeCliente" class="form-label">
+            Nome completo *
+          </label>
+
+          <input
+            id="nomeCliente"
+            class="form-control"
+            maxlength="120"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label for="telefone" class="form-label">
+            Telefone *
+          </label>
+
+          <input
+            id="telefone"
+            class="form-control"
+            maxlength="20"
+            autocomplete="tel"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label for="endereco" class="form-label">
+            Endereço completo *
+          </label>
+
+          <input
+            id="endereco"
+            class="form-control"
+            maxlength="250"
+            placeholder="Rua, número, bairro, cidade"
+            autocomplete="street-address"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label for="complemento" class="form-label">
+            Complemento
+          </label>
+
+          <input
+            id="complemento"
+            class="form-control"
+            maxlength="150"
+            placeholder="Apartamento, bloco, referência..."
+          >
+        </div>
+
+        <div class="mb-3">
+          <label for="observacao" class="form-label">
+            Observações do pedido
+          </label>
+
+          <textarea
+            id="observacao"
+            class="form-control"
+            rows="2"
+            maxlength="500"
+            placeholder="Informações adicionais para o pedido"
+          ></textarea>
+        </div>
+
+        <button
+          id="finalizar"
+          class="btn btn-success w-100 mt-2"
+          disabled
+        >
           Finalizar pedido
         </button>
 
-        <button id="limpar"
-          class="btn btn-outline-danger w-100 mt-2">
+        <button
+          id="limpar"
+          class="btn btn-outline-danger w-100 mt-2"
+          disabled
+        >
           Limpar sacola
         </button>
 
-        <div id="mensagem" class="mt-3 text-center"
-          role="status" aria-live="polite"></div>
+        <p class="small text-muted mt-3 mb-0">
+          * Campos obrigatórios. O registro do pedido depende da
+          configuração atualizada do banco de dados.
+        </p>
+
       </div>
-    </div>
+    </aside>
+
   </div>
+
+  <section class="mt-5" aria-labelledby="tituloPedidos">
+
+    <h2 id="tituloPedidos" class="text-success fw-bold mb-3">
+      Meus pedidos
+    </h2>
+
+    <div id="listaPedidos" aria-live="polite">
+      Carregando pedidos...
+    </div>
+
+  </section>
+
 </main>
 
-<script type="module">
-  import { verificarLogin, sair } from "./js/auth.js";
-
-  const CHAVE = "fit7_carrinho";
-
-  const lista = document.getElementById("listaProdutos");
-  const subtotal = document.getElementById("subtotal");
-  const total = document.getElementById("total");
-  const mensagem = document.getElementById("mensagem");
-  const botaoSair = document.getElementById("btnSair");
-
-  botaoSair.addEventListener("click", async () => {
-      botaoSair.disabled = true;
-      botaoSair.textContent = "Saindo...";
-
-      try {
-          await sair();
-      } catch (erro) {
-          botaoSair.disabled = false;
-          botaoSair.textContent = "Sair";
-
-          mensagem.className = "mt-3 text-danger";
-          mensagem.textContent = "Não foi possível encerrar a sessão.";
-
-          console.error("Erro ao sair:", erro);
-      }
-  });
-  
-  function obterCarrinho() {
-    try {
-      return JSON.parse(localStorage.getItem(CHAVE)) || [];
-    } catch {
-      return [];
-    }
-  }
-
-  function salvarCarrinho(carrinho) {
-    localStorage.setItem(CHAVE, JSON.stringify(carrinho));
-  }
-
-  function moeda(valor) {
-    return Number(valor).toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    });
-  }
-
-  function atualizar() {
-    const carrinho = obterCarrinho();
-
-    if (carrinho.length === 0) {
-      lista.innerHTML = `
-        <div class="alert alert-info">
-          Sua sacola está vazia.
-          <a href="index.html">Ver cardápio</a>
-        </div>
-      `;
-    } else {
-      lista.innerHTML = "";
-
-      carrinho.forEach((produto, indice) => {
-        const item = document.createElement("div");
-        item.className = "produto shadow-sm";
-
-        const titulo = document.createElement("h5");
-        titulo.className = "fw-bold";
-        titulo.textContent = produto.nome;
-
-        const preco = document.createElement("p");
-        preco.className = "text-success mb-2";
-        preco.textContent = moeda(produto.preco);
-
-        const observacao = document.createElement("p");
-        observacao.className = "text-muted small";
-        observacao.textContent = produto.observacao
-          ? "Observação: " + produto.observacao
-          : "";
-
-        const controles = document.createElement("div");
-        controles.className =
-          "d-flex align-items-center gap-2";
-
-        const menos = document.createElement("button");
-        menos.className = "btn btn-outline-secondary btn-sm";
-        menos.textContent = "−";
-        menos.addEventListener("click", () => alterar(indice, -1));
-
-        const quantidade = document.createElement("strong");
-        quantidade.textContent = produto.quantidade;
-
-        const mais = document.createElement("button");
-        mais.className = "btn btn-outline-secondary btn-sm";
-        mais.textContent = "+";
-        mais.addEventListener("click", () => alterar(indice, 1));
-
-        const remover = document.createElement("button");
-        remover.className = "btn btn-outline-danger btn-sm ms-auto";
-        remover.textContent = "Remover";
-        remover.addEventListener("click", () => excluir(indice));
-
-        controles.append(menos, quantidade, mais, remover);
-        item.append(titulo, preco, observacao, controles);
-        lista.appendChild(item);
-      });
-    }
-
-    const valor = carrinho.reduce(
-      (soma, item) => soma + item.preco * item.quantidade,
-      0
-    );
-
-    subtotal.textContent = moeda(valor);
-    total.textContent = moeda(valor);
-
-    const quantidadeTotal = carrinho.reduce(
-      (soma, item) => soma + item.quantidade, 0
-    );
-
-    document.getElementById("finalizar").disabled =
-      carrinho.length === 0;
-
-    document.getElementById("limpar").disabled =
-      carrinho.length === 0;
-  }
-
-  function alterar(indice, diferenca) {
-    const carrinho = obterCarrinho();
-    if (!carrinho[indice]) return;
-
-    carrinho[indice].quantidade += diferenca;
-
-    if (carrinho[indice].quantidade <= 0) {
-      carrinho.splice(indice, 1);
-    }
-
-    salvarCarrinho(carrinho);
-    atualizar();
-  }
-
-  function excluir(indice) {
-    const carrinho = obterCarrinho();
-    carrinho.splice(indice, 1);
-    salvarCarrinho(carrinho);
-    atualizar();
-  }
-
-  document.getElementById("limpar").addEventListener("click", () => {
-    salvarCarrinho([]);
-    atualizar();
-    mensagem.textContent = "Sacola limpa.";
-  });
-
-  document.getElementById("finalizar").addEventListener("click", async () => {
-    const carrinho = obterCarrinho();
-
-    if (carrinho.length === 0) return;
-
-    try {
-      const sessao = await verificarLogin();
-
-      if (!sessao) {
-        mensagem.className = "mt-3 text-danger";
-        mensagem.textContent = "Entre na sua conta para continuar.";
-
-        setTimeout(() => {
-          window.location.href = "login.html";
-        }, 1500);
-
-        return;
-      }
-
-      const valor = carrinho.reduce(
-        (soma, item) => soma + item.preco * item.quantidade,
-        0
-      );
-
-      mensagem.className = "mt-3 text-success";
-      mensagem.textContent =
-        "Pedido demonstrativo concluído! Total: " + moeda(valor);
-
-      // Demonstração acadêmica:
-      // não grava um pedido em uma tabela do Supabase.
-      salvarCarrinho([]);
-      atualizar();
-
-    } catch (error) {
-      mensagem.className = "mt-3 text-danger";
-      mensagem.textContent = "Não foi possível verificar sua sessão.";
-    }
-  });
-
-  try {
-    const sessao = await verificarLogin();
-
-    document.getElementById("usuario").textContent =
-      sessao
-        ? "Olá, " + (sessao.user.user_metadata?.nome || "cliente") + "!"
-        : "Você ainda não está conectado.";
-
-  } catch {
-    document.getElementById("usuario").textContent =
-      "Não foi possível verificar a sessão.";
-  }
-
-  atualizar();
-</script>
+<script type="module" src="js/pedido.js"></script>
 
 </body>
 </html>
-
