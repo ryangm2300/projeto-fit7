@@ -1,3 +1,8 @@
+create or replace function public.cancelar_pedido_usuario(p_pedido_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
 as $$
 declare
     v_atualizado integer;
