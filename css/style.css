@@ -1,0 +1,280 @@
+
+/* ========================================
+   FIT7 - IDENTIDADE VISUAL
+======================================== */
+
+:root {
+    --cor-primaria: #267A45;
+    --cor-primaria-escura: #1E6036;
+    --cor-secundaria: #F28C28;
+    --cor-secundaria-escura: #D97617;
+    --cor-verde-claro: #ceebd4;
+    --cor-branco: #ffffff;
+    --cor-texto: #333333;
+    --cor-erro: #D9534F;
+
+    --fonte-principal: 'Poppins', Arial, sans-serif;
+
+    /* Integração com as cores do Bootstrap */
+    --bs-success: #267A45;
+    --bs-success-rgb: 38, 122, 69;
+    --bs-warning: #F28C28;
+    --bs-warning-rgb: 242, 140, 40;
+}
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+body {
+    font-family: var(--fonte-principal);
+    color: var(--cor-texto);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+a {
+    color: var(--cor-primaria);
+}
+
+a:hover {
+    color: var(--cor-primaria-escura);
+}
+
+/* ========================================
+   CORES PERSONALIZADAS
+======================================== */
+
+.text-fit7 {
+    color: var(--cor-primaria) !important;
+}
+
+.text-fit7-destaque {
+    color: var(--cor-secundaria) !important;
+}
+
+.bg-fit7 {
+    background-color: var(--cor-primaria) !important;
+}
+
+.bg-fit7-claro {
+    background-color: var(--cor-verde-claro) !important;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.btn-fit7 {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    border: 1px solid var(--cor-primaria);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.btn-fit7:hover {
+    background-color: var(--cor-primaria-escura);
+    border-color: var(--cor-primaria-escura);
+    color: var(--cor-branco);
+}
+
+.btn-fit7-destaque {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.btn-fit7-destaque:hover {
+    background-color: var(--cor-secundaria-escura);
+    border-color: var(--cor-secundaria-escura);
+    color: var(--cor-branco);
+}
+
+/* ========================================
+   FORMULÁRIOS
+======================================== */
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.2rem rgba(38, 122, 69, 0.20);
+}
+
+/* ========================================
+   CARTÕES
+======================================== */
+
+.card {
+    border-radius: 12px;
+}
+
+.card-fit7 {
+    border: 1px solid #E0E0E0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ========================================
+   PÁGINA DE CADASTRO
+======================================== */
+
+body.pagina-cadastro {
+    background-color: var(--cor-verde-claro);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.cadastro {
+    background-color: var(--cor-branco);
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.marca {
+    color: var(--cor-primaria);
+    font-weight: 800;
+    text-align: center;
+}
+
+/* ========================================
+   PÁGINA DE LOGIN
+======================================== */
+
+body.pagina-login {
+    background-color: var(--cor-verde-claro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.login-container {
+    background-color: var(--cor-branco);
+    padding: 35px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h1 {
+    text-align: center;
+    color: var(--cor-primaria);
+    font-weight: 800;
+}
+
+.login-container h2 {
+    text-align: center;
+    color: var(--cor-texto);
+    font-size: 1.25rem;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-family: var(--fonte-principal);
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.2rem rgba(38, 122, 69, 0.15);
+}
+
+.login-container button {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: 600;
+    font-family: var(--fonte-principal);
+}
+
+.login-container button:hover {
+    background-color: var(--cor-primaria-escura);
+}
+
+.login-container button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.links {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.links a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+#mensagem {
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* ========================================
+   PÁGINA DA SACOLA
+======================================== */
+
+body.pagina-pedido {
+    background-color: #F5F7F5;
+}
+
+.produto {
+    background-color: var(--cor-branco);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+/* ========================================
+   MENSAGENS
+======================================== */
+
+.alert-fit7-erro {
+    background-color: #FCE8E7;
+    color: var(--cor-erro);
+    border: 1px solid var(--cor-erro);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 576px) {
+    .cadastro,
+    .login-container {
+        padding: 24px;
+    }
+}
